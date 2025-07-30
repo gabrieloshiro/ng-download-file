@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { FileDownloadService } from './file-download.service';
 
@@ -10,8 +10,7 @@ import { FileDownloadService } from './file-download.service';
 })
 export class App {
   protected readonly title = signal('ng-download-file');
-
-  constructor(private fileDownloadService: FileDownloadService) { }
+  private fileDownloadService = inject(FileDownloadService);
 
   onDownloadFile(): void {
     this.fileDownloadService.downloadSamplePdf();

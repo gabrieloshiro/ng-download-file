@@ -5,8 +5,6 @@ import { Injectable } from '@angular/core';
 })
 export class FileDownloadService {
 
-    constructor() { }
-
     /**
      * Downloads a file from the specified URL
      * @param url - The URL to download the file from
