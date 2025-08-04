@@ -5,8 +5,13 @@
   <p>PDF File Operations</p>
 
   <div class="button-group">
-    <button class="download-btn" (click)="onDownloadFile()">
+    <button class="download-btn" [class.downloading]="isDownloading()" [disabled]="isDownloading()"
+      (click)="onDownloadFile()">
+      @if (isDownloading()) {
+      ⏳ Downloading...
+      } @else {
       📥 Download PDF
+      }
     </button>
 
     <button class="view-btn" (click)="onViewFile()">
@@ -15,4 +20,5 @@
   </div>
 </div>
 
+<app-toast></app-toast>
 <router-outlet />

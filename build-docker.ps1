@@ -1,4 +1,6 @@
 # PowerShell script to build ng-download-file Docker image
+# NOTE: This builds a complete image with nginx included - good for local development
+# For production/CI-CD, consider using Dockerfile.build or build-pipeline.ps1
 
 # Configuration
 $ImageName = "ng-download-file"
